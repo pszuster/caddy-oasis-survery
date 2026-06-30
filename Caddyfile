@@ -1,0 +1,13 @@
+:{$PORT} {
+    handle /api/* {
+      reverse_proxy backend.railway.internal:8000
+    }
+
+    handle /ws/* {
+      reverse_proxy backend.railway.internal:8000
+    }
+
+    handle {
+      reverse_proxy frontend.railway.internal:80
+    }
+  }
